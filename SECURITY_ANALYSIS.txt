@@ -1,0 +1,32 @@
+PHAN 1 - PHAN TICH LOGIC PHAN QUYEN (GAME ARCADE)
+
+Muc tieu chung
+- Can tach ro phan quyen theo URL (requestMatchers) va phan quyen theo phuong thuc (@PreAuthorize/@Secured).
+- URL-based phu hop cho quy tac tong quan, de thong ke va quan tri nhanh toan bo nhom API.
+- Method-level phu hop cho quy tac tinh (fine-grained), phu thuoc tham so dau vao, du lieu, hoac chu so huu.
+
+Ket hop theo boi canh
+1) Tang URL (SecurityConfig)
+- Bao ve vung nguy hiem nhu /admin/**, /moderator/** bang roles ro rang.
+- Dam bao nhom API co tinh chat can dang nhap nhu /games/**, /profile/**, /shop/**, /comments/** deu bat buoc authenticated.
+- De quy tac tong quan o mot noi, de bao tri, mo rong role, va giam thieu loi thieu chan.
+- Gia tri: nhanh, de nhin, phan loai theo nhom API.
+
+2) Tang phuong thuc (Controller)
+- Dung @PreAuthorize khi can logic phuc tap, vi du:
+  + Cho phep ADMIN hoac PLAYER nhung chi khi userId khop voi authentication.name.
+  + Chi cho phep mua item khi quantity > 0 va noi dung binh luan khong qua do dai.
+- Dung @Secured khi chi can rang buoc role don gian, vi du chi ADMIN duoc xoa user.
+- Gia tri: linh hoat, theo nhu cau nghiep vu, giam hardcode trong controller.
+
+Ly do ket hop
+- Neu chi dung URL-based: khong the bieu dat cac dieu kien nhu chu so huu, gioi han do dai, hoac tham so dau vao.
+- Neu chi dung method-level: kho co cai nhin tong quan, de bi bo sot tai lop phu hop.
+- Ket hop: URL-based lam lop bao ve dau tien, method-level lam lop kiem soat tinh chi tiet.
+
+Nguyen tac ap dung
+- ADMIN ke thua toan bo quyen cua GAME_MODERATOR va PLAYER.
+- GAME_MODERATOR duoc phep quan ly game va kiem duyet binh luan.
+- PLAYER chi duoc thuc hien hanh dong khi da dang nhap.
+- API quan tri va kiem duyet chi danh cho role phu hop, khong truy cap duoc boi PLAYER.
+
